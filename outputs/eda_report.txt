@@ -1,0 +1,321 @@
+FREIGHT RATE PREDICTION CHALLENGE - PHASE 1: EXPLORATORY DATA ANALYSIS REPORT
+Generated from: E:\Spotter-Freight-ML\data
+
+================================================================================
+1. DATASET OVERVIEW (ROWS, COLUMNS, DTYPES, MISSING VALUES, DUPLICATES)
+================================================================================
+
+--- train-test.csv ---
+Shape: 48,000 rows x 14 columns
+Duplicate rows: 0
+Unique load_id: 48,000
+
+Columns, Dtypes, Non-Null Counts, Missing Counts & %:
+  - load_id              | dtype=str        | missing=     0 ( 0.00%) | nunique=48,000
+  - pickup               | dtype=str        | missing=     0 ( 0.00%) | nunique=    64
+  - delivery             | dtype=str        | missing=     0 ( 0.00%) | nunique=    64
+  - pickup_lat           | dtype=float64    | missing=     0 ( 0.00%) | nunique=    64
+  - pickup_lon           | dtype=float64    | missing=     0 ( 0.00%) | nunique=    63
+  - delivery_lat         | dtype=float64    | missing=     0 ( 0.00%) | nunique=    64
+  - delivery_lon         | dtype=float64    | missing=     0 ( 0.00%) | nunique=    63
+  - distance             | dtype=float64    | missing=     0 ( 0.00%) | nunique=21,204
+  - equipment            | dtype=str        | missing=     0 ( 0.00%) | nunique=     3
+  - weight               | dtype=float64    | missing=   300 ( 0.62%) | nunique=23,678
+  - date                 | dtype=str        | missing=     0 ( 0.00%) | nunique=   304
+  - market_index         | dtype=float64    | missing=   374 ( 0.78%) | nunique=32,884
+  - quote_signal         | dtype=float64    | missing=     0 ( 0.00%) | nunique=37,633
+  - posted_rate          | dtype=float64    | missing=     0 ( 0.00%) | nunique=45,398
+
+--- validation.csv ---
+Shape: 12,000 rows x 13 columns
+Duplicate rows: 0
+Unique load_id: 12,000
+
+Columns, Dtypes, Non-Null Counts, Missing Counts & %:
+  - load_id              | dtype=str        | missing=     0 ( 0.00%) | nunique=12,000
+  - pickup               | dtype=str        | missing=     0 ( 0.00%) | nunique=    72
+  - delivery             | dtype=str        | missing=     0 ( 0.00%) | nunique=    72
+  - pickup_lat           | dtype=float64    | missing=     0 ( 0.00%) | nunique=    72
+  - pickup_lon           | dtype=float64    | missing=     0 ( 0.00%) | nunique=    71
+  - delivery_lat         | dtype=float64    | missing=     0 ( 0.00%) | nunique=    72
+  - delivery_lon         | dtype=float64    | missing=     0 ( 0.00%) | nunique=    71
+  - distance             | dtype=float64    | missing=     0 ( 0.00%) | nunique= 9,309
+  - equipment            | dtype=str        | missing=     0 ( 0.00%) | nunique=     3
+  - weight               | dtype=float64    | missing=   165 ( 1.38%) | nunique= 9,472
+  - date                 | dtype=str        | missing=     0 ( 0.00%) | nunique=    61
+  - market_index         | dtype=float64    | missing=   249 ( 2.08%) | nunique= 9,520
+  - quote_signal         | dtype=float64    | missing=     0 ( 0.00%) | nunique=11,117
+
+--- validation-predictions-template.csv ---
+Shape: 12,000 rows x 2 columns
+Duplicate rows: 0
+Unique load_id: 12,000
+
+Columns, Dtypes, Non-Null Counts, Missing Counts & %:
+  - load_id              | dtype=str        | missing=     0 ( 0.00%) | nunique=12,000
+  - predicted_rate       | dtype=float64    | missing=12,000 (100.00%) | nunique=     0
+
+--- december-chart-inputs.csv ---
+Shape: 31 rows x 7 columns
+Duplicate rows: 0
+
+Columns, Dtypes, Non-Null Counts, Missing Counts & %:
+  - pickup               | dtype=str        | missing=     0 ( 0.00%) | nunique=     1
+  - delivery             | dtype=str        | missing=     0 ( 0.00%) | nunique=     1
+  - distance             | dtype=int64      | missing=     0 ( 0.00%) | nunique=     1
+  - equipment            | dtype=str        | missing=     0 ( 0.00%) | nunique=     1
+  - weight               | dtype=int64      | missing=     0 ( 0.00%) | nunique=     1
+  - date                 | dtype=str        | missing=     0 ( 0.00%) | nunique=    31
+  - predicted_rate       | dtype=float64    | missing=    31 (100.00%) | nunique=     0
+
+================================================================================
+2. NUMERICAL & CATEGORICAL FEATURE ANALYSIS
+================================================================================
+
+--- Numerical Features: train-test.csv ---
+                count          mean          std          min           1%            5%          25%          50%           75%           95%           99%          max      skew   kurtosis
+pickup_lat    48000.0     35.647545     4.315285     28.35765    28.357650     28.756680     31.98691     35.29479     39.411040     43.438000     44.302960     44.30296  0.177336  -0.949260
+pickup_lon    48000.0    -90.928964    13.482431   -121.69849  -119.795280   -116.702490    -98.40059    -88.08915    -83.285060    -72.180510    -69.500000    -69.50000 -0.693987  -0.308862
+delivery_lat  48000.0     35.641175     4.317199     28.35765    28.357650     28.756680     31.98691     35.29479     39.411040     43.438000     44.302960     44.30296  0.179351  -0.947849
+delivery_lon  48000.0    -90.857310    13.476589   -121.69849  -119.795280   -116.702490    -98.40059    -87.52871    -83.285060    -72.180510    -69.500000    -69.50000 -0.699329  -0.303724
+distance      48000.0   1135.856654   728.564416     70.00000   121.899000    236.100000    550.40000    953.30000   1645.525000   2562.300000   3029.304000   3439.80000  0.765775  -0.259872
+weight        47700.0  31028.844004  9391.440620 -47500.00000  9801.960000  17490.950000  25800.00000  31436.50000  37018.000000  44934.200000  47500.000000  47500.00000 -1.910391  11.873377
+market_index  47626.0      1.083387     0.168091      0.67639     0.782887      0.836265      0.94967      1.05580      1.219590      1.365957      1.407185      1.46778  0.214263  -1.011029
+quote_signal  48000.0      2.062468     0.291391      0.69228     1.304657      1.606055      1.89103      2.05575      2.221685      2.550773      2.883951      3.61035  0.171989   1.669096
+posted_rate   48000.0   2373.980682  1486.493245     57.22000   327.168800    599.738500   1251.55500   2030.76000   3330.750000   4953.766500   5972.834000  25533.00000  1.902395  13.283422
+
+--- Categorical / Object Features: train-test.csv ---
+
+  Column: load_id (unique=48,000)
+    Sample values: ['TR-000001', 'TR-000002', 'TR-000003'] ... ['TR-047999', 'TR-048000']
+
+  Column: pickup (unique=64)
+    Oklahoma City            :  1,242 ( 2.59%)
+    Lexington                :  1,209 ( 2.52%)
+    Bakersfield              :  1,193 ( 2.49%)
+    Fort Wayne               :  1,170 ( 2.44%)
+    Hartford                 :  1,150 ( 2.40%)
+    Richmond                 :  1,140 ( 2.38%)
+    Nashville                :  1,124 ( 2.34%)
+    Phoenix                  :  1,121 ( 2.34%)
+    Baton Rouge              :  1,115 ( 2.32%)
+    Mobile                   :  1,094 ( 2.28%)
+
+  Column: delivery (unique=64)
+    Lexington                :  1,197 ( 2.49%)
+    Fort Wayne               :  1,176 ( 2.45%)
+    Baton Rouge              :  1,167 ( 2.43%)
+    Bakersfield              :  1,156 ( 2.41%)
+    Hartford                 :  1,143 ( 2.38%)
+    Oklahoma City            :  1,140 ( 2.38%)
+    Richmond                 :  1,109 ( 2.31%)
+    Atlanta                  :  1,096 ( 2.28%)
+    Phoenix                  :  1,090 ( 2.27%)
+    Mobile                   :  1,089 ( 2.27%)
+
+  Column: equipment (unique=3)
+    Dry Van                  : 27,202 (56.67%)
+    Reefer                   : 12,045 (25.09%)
+    Flatbed                  :  8,753 (18.24%)
+
+  Column: date (unique=304)
+    Date range: 2025-01-01 00:00:00 to 2025-10-31 00:00:00 (unique dates=304)
+    Unparseable dates: 0
+
+--- Numerical Features: validation.csv ---
+                count          mean           std          min            1%            5%           25%          50%           75%           95%           99%          max      skew   kurtosis
+pickup_lat    12000.0     35.574216      4.366999     25.50000     28.357650     28.756680     31.986910     35.29479     39.411040     43.438000     44.302960     44.30296  0.116677  -0.875974
+pickup_lon    12000.0    -90.724880     13.411638   -121.69849   -119.795280   -116.702490    -97.226810    -87.52871    -82.783790    -72.180510    -69.500000    -69.50000 -0.715093  -0.255355
+delivery_lat  12000.0     35.609538      4.351844     25.50000     28.357650     28.756680     32.009290     35.29479     39.411040     43.438000     44.302960     44.30296  0.105477  -0.844761
+delivery_lon  12000.0    -90.913530     13.624744   -121.69849   -119.795280   -116.702490    -98.400590    -87.52871    -82.783790    -72.180510    -69.500000    -69.50000 -0.706945  -0.354221
+distance      12000.0   1141.773100    732.333797     70.00000    119.394000    234.090000    556.100000    953.60000   1670.500000   2592.930000   3014.106000   3325.70000  0.751528  -0.306173
+weight        11835.0  30506.636248  10572.590450 -47500.00000 -24820.660000  16989.000000  25493.000000  31193.00000  36843.500000  44650.300000  47500.000000  47500.00000 -2.539156  13.990451
+market_index  11751.0      0.926913      0.074109      0.72361      0.790980      0.814450      0.863880      0.92290      0.992355      1.040915      1.065755      1.09895  0.024675  -1.108924
+quote_signal  12000.0      2.051334      0.219804      1.23476      1.542199      1.691749      1.903467      2.05123      2.200030      2.413707      2.564129      2.89635  0.000082  -0.011335
+
+--- Categorical / Object Features: validation.csv ---
+
+  Column: load_id (unique=12,000)
+    Sample values: ['TE-000001', 'TE-000002', 'TE-000003'] ... ['TE-011999', 'TE-012000']
+
+  Column: pickup (unique=72)
+    Lexington                :    301 ( 2.51%)
+    Fort Wayne               :    290 ( 2.42%)
+    Phoenix                  :    284 ( 2.37%)
+    Hartford                 :    268 ( 2.23%)
+    Baton Rouge              :    266 ( 2.22%)
+    Bakersfield              :    264 ( 2.20%)
+    Mobile                   :    264 ( 2.20%)
+    Richmond                 :    260 ( 2.17%)
+    Nashville                :    256 ( 2.13%)
+    Cincinnati               :    250 ( 2.08%)
+
+  Column: delivery (unique=72)
+    Bakersfield              :    299 ( 2.49%)
+    Oklahoma City            :    290 ( 2.42%)
+    Lexington                :    282 ( 2.35%)
+    Hartford                 :    279 ( 2.33%)
+    Richmond                 :    270 ( 2.25%)
+    Fort Wayne               :    268 ( 2.23%)
+    Columbia                 :    267 ( 2.23%)
+    Phoenix                  :    259 ( 2.16%)
+    Nashville                :    253 ( 2.11%)
+    Mobile                   :    251 ( 2.09%)
+
+  Column: equipment (unique=3)
+    Dry Van                  :  6,780 (56.50%)
+    Reefer                   :  3,051 (25.42%)
+    Flatbed                  :  2,169 (18.07%)
+
+  Column: date (unique=61)
+    Date range: 2025-11-01 00:00:00 to 2025-12-31 00:00:00 (unique dates=61)
+    Unparseable dates: 0
+
+--- Numerical Features: december-chart-inputs.csv ---
+                count     mean  std      min       1%       5%      25%      50%      75%      95%      99%      max  skew  kurtosis
+distance         31.0    360.0  0.0    360.0    360.0    360.0    360.0    360.0    360.0    360.0    360.0    360.0   NaN       NaN
+weight           31.0  32000.0  0.0  32000.0  32000.0  32000.0  32000.0  32000.0  32000.0  32000.0  32000.0  32000.0   NaN       NaN
+predicted_rate    0.0      NaN  NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN      NaN   NaN       NaN
+
+--- Categorical / Object Features: december-chart-inputs.csv ---
+
+  Column: pickup (unique=1)
+    Lexington                :     31 (100.00%)
+
+  Column: delivery (unique=1)
+    Fort Wayne               :     31 (100.00%)
+
+  Column: equipment (unique=1)
+    Dry Van                  :     31 (100.00%)
+
+  Column: date (unique=31)
+    Date range: 2025-12-01 00:00:00 to 2025-12-31 00:00:00 (unique dates=31)
+    Unparseable dates: 0
+
+================================================================================
+3. OUTLIERS & DATA QUALITY CHECKS
+================================================================================
+
+--- Outliers (IQR Method) & Data Quality Checks: train-test.csv ---
+  pickup_lat         | IQR=[    20.851,     50.547] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  pickup_lon         | IQR=[  -121.074,    -60.612] | outliers=  453 ( 0.94%) | neg=48,000 | zero=   0
+  delivery_lat       | IQR=[    20.851,     50.547] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  delivery_lon       | IQR=[  -121.074,    -60.612] | outliers=  467 ( 0.97%) | neg=48,000 | zero=   0
+  distance           | IQR=[ -1092.287,   3288.213] | outliers=   32 ( 0.07%) | neg=   0 | zero=   0
+  weight             | IQR=[  8973.000,  53845.000] | outliers=  424 ( 0.89%) | neg= 292 | zero=   0
+  market_index       | IQR=[     0.545,      1.624] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  quote_signal       | IQR=[     1.395,      2.718] | outliers=1,956 ( 4.08%) | neg=   0 | zero=   0
+  posted_rate        | IQR=[ -1867.238,   6449.543] | outliers=  260 ( 0.54%) | neg=   0 | zero=   0
+
+  Haversine vs Reported Distance (valid rows=48,000):
+    Ratio (reported / haversine) median=1.182, p05=1.143, p95=1.273, min=1.058, max=9.635
+    Rows where reported distance < haversine * 0.9: 0
+    Rows where reported distance > haversine * 2.5: 12
+
+--- Outliers (IQR Method) & Data Quality Checks: validation.csv ---
+  pickup_lat         | IQR=[    20.851,     50.547] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  pickup_lon         | IQR=[  -118.891,    -61.119] | outliers=  290 ( 2.42%) | neg=12,000 | zero=   0
+  delivery_lat       | IQR=[    20.907,     50.514] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  delivery_lon       | IQR=[  -121.826,    -59.359] | outliers=    0 ( 0.00%) | neg=12,000 | zero=   0
+  distance           | IQR=[ -1115.500,   3342.100] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  weight             | IQR=[  8467.250,  53869.250] | outliers=  172 ( 1.45%) | neg= 145 | zero=   0
+  market_index       | IQR=[     0.671,      1.185] | outliers=    0 ( 0.00%) | neg=   0 | zero=   0
+  quote_signal       | IQR=[     1.459,      2.645] | outliers=   76 ( 0.63%) | neg=   0 | zero=   0
+
+  Haversine vs Reported Distance (valid rows=12,000):
+    Ratio (reported / haversine) median=1.182, p05=1.143, p95=1.276, min=1.099, max=78.500
+    Rows where reported distance < haversine * 0.9: 0
+    Rows where reported distance > haversine * 2.5: 11
+
+================================================================================
+4. TARGET VARIABLE (posted_rate) & FEATURE RELATIONSHIPS
+================================================================================
+
+Pearson & Spearman Correlations with posted_rate:
+  posted_rate        | Pearson=+1.0000 | Spearman=+1.0000
+  distance           | Pearson=+0.9085 | Spearman=+0.9760
+  weight             | Pearson=+0.0348 | Spearman=+0.0417
+  market_index       | Pearson=+0.0342 | Spearman=+0.0315
+  quote_signal       | Pearson=-0.0399 | Spearman=-0.0399
+  pickup_lat         | Pearson=-0.0909 | Spearman=-0.1121
+  delivery_lat       | Pearson=-0.0920 | Spearman=-0.1149
+  pickup_lon         | Pearson=-0.2551 | Spearman=-0.1965
+  delivery_lon       | Pearson=-0.2571 | Spearman=-0.1993
+
+Rate per mile (posted_rate / distance) summary:
+  mean=2.2153, median=2.1453, std=0.5839, min=0.3337, max=14.1253
+
+posted_rate by equipment:
+           count         mean    median          std     min       max
+equipment                                                             
+Dry Van    27202  2271.548686  1953.035  1423.029914   57.22  25533.00
+Flatbed     8753  2445.087223  2076.810  1505.053087  157.76  17893.17
+Reefer     12045  2553.636939  2196.670  1589.670824   63.36  24140.21
+
+rate_per_mile by equipment:
+               mean    median       std
+equipment                              
+Dry Van    2.115401  2.046203  0.538102
+Flatbed    2.294729  2.219683  0.610187
+Reefer     2.383376  2.311540  0.615467
+
+Unique lanes (pickup -> delivery): 4,014
+Top 10 most frequent lanes:
+                            count         mean          std
+lane                                                       
+Columbia -> Oklahoma City      39  2330.734615   172.229178
+Phoenix -> Shreveport          39  3507.618462   242.204457
+Lexington -> Atlanta           39   560.106154    50.720487
+Fort Wayne -> Philadelphia     38  1681.032632   256.611701
+Shreveport -> Hartford         37  2867.768108   194.815806
+Fort Wayne -> Hartford         37  1938.657297   864.431736
+Richmond -> Oklahoma City      37  3093.435946   451.844903
+Richmond -> Phoenix            37  5190.194595  1301.128774
+Lexington -> Kansas City       37  1042.474595    67.641548
+Lexington -> Cincinnati        37   396.691892   134.461145
+
+================================================================================
+5. DATE-WISE FREIGHT RATE PATTERNS & TEMPORAL SPLIT
+================================================================================
+  train-test.csv              : 2025-01-01 to 2025-10-31 (304 unique dates, 48,000 rows)
+  validation.csv              : 2025-11-01 to 2025-12-31 (61 unique dates, 12,000 rows)
+  december-chart-inputs.csv   : 2025-12-01 to 2025-12-31 (31 unique dates, 31 rows)
+
+Monthly posted_rate in train-test.csv:
+         count         mean    median          std
+month                                             
+2025-01   4918  2255.967048  1915.200  1454.274952
+2025-02   4337  2273.804801  1994.250  1317.077105
+2025-03   5036  2372.268092  2022.920  1462.531615
+2025-04   4819  2372.162308  2044.240  1463.102457
+2025-05   4913  2421.776342  2065.510  1486.071436
+2025-06   4783  2497.030115  2120.220  1606.707302
+2025-07   4912  2415.162030  2059.145  1504.943296
+2025-08   4759  2338.407661  2015.730  1474.979672
+2025-09   4670  2406.374013  2057.130  1523.483983
+2025-10   4853  2379.051374  2035.900  1528.714038
+
+Day-of-week posted_rate in train-test.csv:
+           count         mean    median          std
+dayofweek                                           
+Monday      6769  2349.308676  2015.110  1458.291417
+Tuesday     6737  2372.890626  2029.630  1484.704004
+Wednesday   7007  2405.086706  2036.580  1559.466382
+Thursday    6934  2403.265599  2037.650  1523.714301
+Friday      6975  2376.849855  2029.100  1474.005661
+Saturday    6770  2373.714334  2044.845  1446.139818
+Sunday      6808  2335.073176  2022.035  1451.934477
+
+================================================================================
+6. DATA LEAKAGE & SCHEMA CONSISTENCY ANALYSIS
+================================================================================
+Columns in train-test.csv but NOT in validation.csv: ['posted_rate']
+Columns in train-test.csv but NOT in december-chart-inputs.csv: ['delivery_lat', 'delivery_lon', 'load_id', 'market_index', 'pickup_lat', 'pickup_lon', 'posted_rate', 'quote_signal']
+Columns in december-chart-inputs.csv: ['date', 'delivery', 'distance', 'equipment', 'pickup', 'predicted_rate', 'weight']
+
+Leakage check - quote_signal correlation with posted_rate: -0.0399
+
+Leakage check - market_index correlation with posted_rate: +0.0342
+Unseen pickup values in validation.csv: 8 ['Allentown', 'Charlotte', 'Chicago', 'Jackson', 'Knoxville', 'Laredo', 'Norfolk', 'San Diego']
+Unseen delivery values in validation.csv: 8 ['Allentown', 'Charlotte', 'Chicago', 'Jackson', 'Knoxville', 'Laredo', 'Norfolk', 'San Diego']
+Unseen equipment values in validation.csv: 0 []

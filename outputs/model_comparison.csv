@@ -1,0 +1,10 @@
+model,target_transform,MAE,RMSE,R2,RMSLE
+RandomForest,original,130.6665,639.4235,0.8244,0.1638
+CatBoost,log1p,132.1751,640.6888,0.8237,0.1631
+RandomForest,log1p,132.5927,641.0333,0.8235,0.1637
+CatBoost,original,129.7291,644.2133,0.8218,0.1656
+XGBoost,log1p,144.3172,644.5037,0.8216,0.1683
+XGBoost,original,166.7053,658.8712,0.8136,0.1781
+LinearRegression,original,168.8961,667.7426,0.8085,0.4303
+DummyRegressor,original,1148.9237,1569.4242,-0.0576,0.6744
+LinearRegression,log1p,227.9652,3120.3691,-3.1809,0.2028
